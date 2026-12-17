@@ -1,0 +1,18 @@
+project_id           = "my-project"
+region               = "europe-west2"
+image                = "copilotkit/openbot:v1.2.24"
+initial_admin_emails = ["you@example.com"]
+
+# Non-secret settings. An identity provider and CopilotKit Intelligence are required: see docs/deployment.md.
+env = {
+  GOOGLE_OAUTH_CLIENT_ID      = "1234.apps.googleusercontent.com"
+  INTELLIGENCE_API_URL        = "https://..."
+  INTELLIGENCE_GATEWAY_WS_URL = "wss://..."
+}
+
+# Secrets: create them in Secret Manager first, then map env var name => secret ID.
+secret_env = {
+  GOOGLE_OAUTH_CLIENT_SECRET = "openbot-google-oauth-client-secret"
+  CPK_INTELLIGENCE_API_KEY   = "openbot-intelligence-api-key"
+  OPENAI_API_KEY             = "openbot-openai-api-key"
+}
