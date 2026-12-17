@@ -266,7 +266,8 @@ above); each instance has its own browser, so a Bot's logins stay on whichever i
 Cloud Run runs every
 container under gVisor, which Chromium is sensitive to; test a navigation before trusting it.
 `gcloud run compose up` will also deploy the whole compose file if you want a throwaway database
-alongside.
+alongside. For a lasting deployment, [deploy/terraform/gcp](../deploy/terraform/gcp/README.md)
+provisions the service with Cloud SQL, private networking and Secret Manager.
 
 **AWS.** ECS Express Mode provisions the cluster, load balancer, HTTPS and autoscaling from an image
 in ECR, and is what AWS points App Runner users at now that App Runner takes no new customers.
